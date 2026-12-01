@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 300" width="840" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Port forwarding on relay</title>
+  <desc id="desc">bridge connects to 192.168.10.1 port 8080. At the prerouting hook, relay rewrites the destination to 192.168.20.10 port 80, then routes and forwards the packet to scout, where the web server listens on port 80. The reply from scout goes back through relay, which rewrites its source to 192.168.10.1 port 8080.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .bad { fill: #fdecec; stroke: #c53030; stroke-width: 1.5; }
+    .frame { fill: #ffffff; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .go { fill: none; stroke: #2f855a; stroke-width: 2; }
+    .stop { fill: none; stroke: #c53030; stroke-width: 2; stroke-dasharray: 6 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="box" x="20" y="110" width="160" height="60" rx="6"/>
+  <text class="code strong" x="100" y="134" text-anchor="middle">bridge</text>
+  <text class="code" x="100" y="156" text-anchor="middle">192.168.10.10</text>
+  <rect class="ask" x="320" y="90" width="200" height="100" rx="6"/>
+  <text class="code strong" x="420" y="112" text-anchor="middle">relay</text>
+  <text class="code" x="420" y="134" text-anchor="middle">prerouting</text>
+  <text class="code" x="420" y="156" text-anchor="middle">dnat to</text>
+  <text class="code" x="420" y="178" text-anchor="middle">192.168.20.10:80</text>
+  <rect class="ok" x="660" y="110" width="160" height="70" rx="6"/>
+  <text class="code strong" x="740" y="139" text-anchor="middle">scout</text>
+  <text class="code" x="740" y="161" text-anchor="middle">web server :80</text>
+  <path class="go" d="M182 140 H318" marker-end="url(#green)"/>
+  <path class="go" d="M522 140 H658" marker-end="url(#green)"/>
+  <text class="label" x="190" y="50">client sends</text>
+  <text class="code" x="190" y="72">to 192.168.10.1:8080</text>
+  <text class="label" x="530" y="50">relay forwards</text>
+  <text class="code" x="530" y="72">to 192.168.20.10:80</text>
+  <text class="label" x="20" y="250">The client only knows the router address and port 8080.</text>
+  <text class="label" x="20" y="272">Connection tracking turns the source of every reply back into 192.168.10.1:8080.</text>
+</svg>

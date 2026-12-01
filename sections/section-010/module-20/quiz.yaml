@@ -1,0 +1,193 @@
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats158-010-02
+course_id: ATS158
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: NAT And Port Forwarding
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats158-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the private address ranges.
+  source_readings:
+  - sections/section-010/module-20/course-010-source-nat-and-masquerading.md
+  prompt: Which address range is NOT private under RFC 1918?
+  options:
+  - id: a
+    text: '`10.0.0.0/8`'
+    explanation: This is one of the three private ranges.
+  - id: b
+    text: '`172.16.0.0/12`'
+    explanation: This is one of the three private ranges.
+  - id: c
+    text: '`8.8.8.0/24`'
+    explanation: Correct. It is a public range that internet routers route.
+  - id: d
+    text: '`192.168.0.0/16`'
+    explanation: This is one of the three private ranges.
+  correct_option: c
+  explanation: RFC 1918 sets aside `10.0.0.0/8`, `172.16.0.0/12` and `192.168.0.0/16`.
+- id: ats158-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain source NAT.
+  source_readings:
+  - sections/section-010/module-20/course-010-source-nat-and-masquerading.md
+  prompt: What does a router do with a masquerade rule on its outer interface?
+  options:
+  - id: a
+    text: It replaces the source address of leaving packets with the address of that interface.
+    explanation: Correct. Replies then come back to the router, which hands them to the inner host.
+  - id: b
+    text: It replaces the destination address of arriving packets.
+    explanation: That is destination NAT.
+  - id: c
+    text: It drops packets from private addresses.
+    explanation: Masquerading rewrites packets; it does not drop them.
+  - id: d
+    text: It encrypts packets so that nobody can read the inner addresses.
+    explanation: NAT does not encrypt anything.
+  correct_option: a
+  explanation: Masquerading is source NAT with the current address of the outgoing interface.
+- id: ats158-010-02-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Place NAT rules on the right hook.
+  source_readings:
+  - sections/section-010/module-20/course-010-source-nat-and-masquerading.md
+  - sections/section-010/module-20/course-020-port-forwarding-with-nftables.md
+  prompt: Which pairing of NAT type and nftables hook is correct?
+  options:
+  - id: a
+    text: Source NAT at `prerouting`, destination NAT at `postrouting`.
+    explanation: It is the other way round.
+  - id: b
+    text: Both at `input`.
+    explanation: The `input` hook sees only packets for the router itself.
+  - id: c
+    text: Both at `forward`.
+    explanation: NAT chains attach to `prerouting` and `postrouting`.
+  - id: d
+    text: Source NAT at `postrouting`, destination NAT at `prerouting`.
+    explanation: Correct. The destination must change before the routing decision, the source after it.
+  correct_option: d
+  explanation: Destination NAT runs at `prerouting`, before routing; source NAT at `postrouting`, after routing.
+- id: ats158-010-02-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read a NAT test result.
+  source_readings:
+  - sections/section-010/module-20/course-010-source-nat-and-masquerading.md
+  prompt: After a masquerade rule on relay, the web log on bridge shows the client `192.168.10.1`, not `192.168.20.10`. Why?
+  options:
+  - id: a
+    text: The log is broken.
+    explanation: The log shows exactly what bridge saw.
+  - id: b
+    text: relay rewrote the source address to its own outer address.
+    explanation: Correct. bridge only sees the router.
+  - id: c
+    text: scout changed its own address.
+    explanation: scout keeps `192.168.20.10`; the router rewrites the packet.
+  - id: d
+    text: bridge used a cached reply.
+    explanation: There is no cache involved; the request reached the server.
+  correct_option: b
+  explanation: With source NAT, the receiver sees the router as the client.
+- id: ats158-010-02-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Write a port forward.
+  source_readings:
+  - sections/section-010/module-20/course-020-port-forwarding-with-nftables.md
+  prompt: Which rule in a `prerouting` NAT chain forwards TCP port `8080` of the router to port `80` of `192.168.20.10`?
+  options:
+  - id: a
+    text: '`tcp dport 8080 dnat to 192.168.20.10:80`'
+    explanation: Correct. It matches the port the client uses and names the inner address and port.
+  - id: b
+    text: '`tcp dport 80 dnat to 192.168.20.10:8080`'
+    explanation: The ports are swapped.
+  - id: c
+    text: '`tcp dport 8080 masquerade`'
+    explanation: Masquerade rewrites the source, not the destination.
+  - id: d
+    text: '`ip saddr 192.168.20.10 tcp sport 80 accept`'
+    explanation: That is a filter rule; it rewrites nothing.
+  correct_option: a
+  explanation: '`dnat to <address>:<port>` rewrites the destination of matching packets.'
+- id: ats158-010-02-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Test a port forward correctly.
+  source_readings:
+  - sections/section-010/module-20/course-020-port-forwarding-with-nftables.md
+  prompt: A port forward works from bridge, but `curl http://192.168.10.1:8080/` run on relay itself fails. Why?
+  options:
+  - id: a
+    text: The rule is wrong.
+    explanation: The rule works, as the test from bridge shows.
+  - id: b
+    text: relay needs a masquerade rule for its own traffic.
+    explanation: The problem is the hook, not the source address.
+  - id: c
+    text: Connections that relay opens itself do not pass the `prerouting` hook.
+    explanation: Correct. Test a port forward from another host.
+  - id: d
+    text: curl cannot use port `8080`.
+    explanation: curl can use any port.
+  correct_option: c
+  explanation: Local connections skip `prerouting`, so destination NAT does not apply to them.
+- id: ats158-010-02-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain why a port forward may need source NAT.
+  source_readings:
+  - sections/section-010/module-20/course-020-port-forwarding-with-nftables.md
+  prompt: A port forward to an inner server times out. The server sends its replies to a default gateway other than the router. Which fix works?
+  options:
+  - id: a
+    text: Delete the `dnat` rule and add it again.
+    explanation: The rule is fine; the replies take the wrong way.
+  - id: b
+    text: Switch off IP forwarding.
+    explanation: Forwarding is needed for the port forward to work at all.
+  - id: c
+    text: Change the port to `80`.
+    explanation: The port does not change the reply path.
+  - id: d
+    text: Add a masquerade rule for the forwarded traffic, so the server replies to the router.
+    explanation: Correct. The server then sees the router as the client.
+  correct_option: d
+  explanation: If replies bypass the router, source NAT for the forwarded traffic brings them back.
+- id: ats158-010-02-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Remove nftables rules.
+  source_readings:
+  - sections/section-010/module-20/course-010-source-nat-and-masquerading.md
+  prompt: Which command removes the table `nat` of family `ip` with all its chains and rules?
+  options:
+  - id: a
+    text: '`sudo nft flush ruleset ip`'
+    explanation: That is not how one table is removed.
+  - id: b
+    text: '`sudo nft delete table ip nat`'
+    explanation: Correct. Deleting a table removes everything in it.
+  - id: c
+    text: '`sudo nft delete rule ip nat`'
+    explanation: Deleting one rule needs the chain and a handle.
+  - id: d
+    text: '`sudo nft list table ip nat`'
+    explanation: That only prints the table.
+  correct_option: b
+  explanation: '`nft delete table <family> <name>` removes a table and its contents.'

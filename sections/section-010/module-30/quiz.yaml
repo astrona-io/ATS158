@@ -1,0 +1,193 @@
+# Knowledge check for section 010, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats158-010-03
+course_id: ATS158
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Firewalls
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats158-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the policy of a chain.
+  source_readings:
+  - sections/section-010/module-30/course-010-how-a-firewall-decides.md
+  prompt: An input chain has `policy drop` and three accept rules. What happens to a packet that matches none of the rules?
+  options:
+  - id: a
+    text: It is accepted.
+    explanation: The policy decides for unmatched packets, and it is `drop`.
+  - id: b
+    text: It is dropped without an answer.
+    explanation: Correct. The policy applies to every packet that no rule decided.
+  - id: c
+    text: It is sent back to the sender with a reset.
+    explanation: That would need a `reject` rule.
+  - id: d
+    text: It is forwarded to another host.
+    explanation: An input chain does not forward packets.
+  correct_option: b
+  explanation: Packets that match no rule get the policy of the chain.
+- id: ats158-010-03-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain stateful filtering.
+  source_readings:
+  - sections/section-010/module-30/course-010-how-a-firewall-decides.md
+  prompt: Why does a server firewall need `ct state established,related accept`?
+  options:
+  - id: a
+    text: It allows every new connection.
+    explanation: It allows only packets of connections already known.
+  - id: b
+    text: It speeds up the web server.
+    explanation: It has nothing to do with speed.
+  - id: c
+    text: It lets in replies to connections the host itself opened, such as DNS answers.
+    explanation: Correct. Without it, a drop policy also drops those replies.
+  - id: d
+    text: It is needed only for IPv6.
+    explanation: It works for IPv4 and IPv6.
+  correct_option: c
+  explanation: Connection tracking lets replies of known connections pass a drop policy.
+- id: ats158-010-03-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Build a firewall in a safe order.
+  source_readings:
+  - sections/section-010/module-30/course-010-how-a-firewall-decides.md
+  prompt: You manage a server over SSH and build an nftables firewall. Which order keeps your session?
+  options:
+  - id: a
+    text: Set `policy drop` first, then add the accept rules.
+    explanation: The first packet after the policy change is dropped, and you are locked out.
+  - id: b
+    text: Add only `tcp dport 80 accept`.
+    explanation: Without port 22, a drop policy cuts SSH.
+  - id: c
+    text: Delete the loopback rule first.
+    explanation: That breaks local traffic and does not help SSH.
+  - id: d
+    text: Add the accept rules for loopback, known connections and port 22 first, then set `policy drop`.
+    explanation: Correct. The rules are in place before anything is dropped.
+  correct_option: d
+  explanation: Rules first, drop policy last.
+- id: ats158-010-03-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Tell a dropped connection from a refused one.
+  source_readings:
+  - sections/section-010/module-30/course-010-how-a-firewall-decides.md
+  prompt: '`curl` to a port fails with `Connection timed out after 3002 milliseconds`. What does this most likely mean?'
+  options:
+  - id: a
+    text: A firewall dropped the packets without an answer.
+    explanation: Correct. With `drop`, the client waits until it gives up.
+  - id: b
+    text: Nothing listens on the port, and the host refused the connection.
+    explanation: A refusal arrives at once as `Couldn't connect to server`.
+  - id: c
+    text: The web server returned an error page.
+    explanation: Then curl would print the page.
+  - id: d
+    text: A `reject with tcp reset` rule answered.
+    explanation: A reset fails the connection at once.
+  correct_option: a
+  explanation: Drop gives a timeout; a refusal or reject fails at once.
+- id: ats158-010-03-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Set up ufw defaults and rules.
+  source_readings:
+  - sections/section-010/module-30/course-020-allow-ssh-and-http-with-ufw.md
+  prompt: Which commands prepare ufw to allow only SSH and HTTP?
+  options:
+  - id: a
+    text: '`sudo ufw allow all` and `sudo ufw deny 22/tcp`'
+    explanation: That blocks SSH and allows the rest.
+  - id: b
+    text: '`sudo ufw default deny incoming`, `sudo ufw allow 22/tcp` and `sudo ufw allow 80/tcp`'
+    explanation: Correct. Unmatched incoming connections are denied; SSH and HTTP are allowed.
+  - id: c
+    text: '`sudo ufw default allow incoming` and `sudo ufw allow 80/tcp`'
+    explanation: With an allow default, every port stays open.
+  - id: d
+    text: '`sudo ufw disable` and `sudo ufw allow 22/tcp`'
+    explanation: '`disable` switches the firewall off.'
+  correct_option: b
+  explanation: A deny default plus allow rules for 22 and 80 is the target firewall.
+- id: ats158-010-03-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Enable ufw over SSH safely.
+  source_readings:
+  - sections/section-010/module-30/course-020-allow-ssh-and-http-with-ufw.md
+  prompt: '`sudo ufw enable` over SSH asks `Command may disrupt existing ssh connections. Proceed with operation (y|n)?`. When is it safe to type `y`?'
+  options:
+  - id: a
+    text: Always, because ufw never blocks SSH.
+    explanation: With a deny default and no SSH rule, ufw blocks SSH.
+  - id: b
+    text: Only after `sudo ufw disable`.
+    explanation: '`disable` switches it off; it does not make enabling safe.'
+  - id: c
+    text: Only after a rule allows port 22, such as `sudo ufw allow 22/tcp`.
+    explanation: Correct. The allow rule keeps your session reachable.
+  - id: d
+    text: Only when no web server runs.
+    explanation: Web servers have nothing to do with SSH access.
+  correct_option: c
+  explanation: Allow port 22 before you enable a deny default.
+- id: ats158-010-03-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Keep a firewall across reboots.
+  source_readings:
+  - sections/section-010/module-30/course-020-allow-ssh-and-http-with-ufw.md
+  - sections/section-010/module-30/course-010-how-a-firewall-decides.md
+  prompt: Which statement about persistence is true?
+  options:
+  - id: a
+    text: '`nft` rules always survive a reboot.'
+    explanation: They last until the next reboot unless saved to `/etc/nftables.conf` with the service enabled.
+  - id: b
+    text: ufw rules are lost at every reboot.
+    explanation: '`ufw enable` keeps the firewall on after a reboot.'
+  - id: c
+    text: Neither tool can keep rules across a reboot.
+    explanation: Both can.
+  - id: d
+    text: '`sudo ufw enable` sets `ENABLED=yes` in `/etc/ufw/ufw.conf`, so ufw starts again at boot.'
+    explanation: Correct.
+  correct_option: d
+  explanation: ufw persists when enabled; nft rules need `/etc/nftables.conf` and the enabled `nftables` service.
+- id: ats158-010-03-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Remove a ufw rule.
+  source_readings:
+  - sections/section-010/module-30/course-020-allow-ssh-and-http-with-ufw.md
+  prompt: Which command removes the IPv4 and IPv6 rules that allow port 80?
+  options:
+  - id: a
+    text: '`sudo ufw delete allow 80/tcp`'
+    explanation: Correct. It prints `Rule deleted` and `Rule deleted (v6)`.
+  - id: b
+    text: '`sudo ufw deny 22/tcp`'
+    explanation: That adds a deny rule for SSH.
+  - id: c
+    text: '`sudo ufw status numbered 80`'
+    explanation: '`status` only shows rules.'
+  - id: d
+    text: '`sudo ufw reset 80`'
+    explanation: '`reset` removes every rule, not one.'
+  correct_option: a
+  explanation: Repeat the rule after `ufw delete` to remove it.

@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats158-010-01
+course_id: ATS158
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Routing
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats158-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read a routing table.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-routing-table.md
+  prompt: '`ip route` on a host prints `192.168.10.0/24 dev enp0s2 proto kernel scope link src 192.168.10.10`. What does this line say?'
+  options:
+  - id: a
+    text: Packets for `192.168.10.0/24` go to a gateway at `192.168.10.10`.
+    explanation: The line has no `via`, so it names no gateway. `src` is the address of the host itself.
+  - id: b
+    text: The network `192.168.10.0/24` is directly connected to `enp0s2`, and the host uses `192.168.10.10` as its own address there.
+    explanation: Correct. The kernel adds this route when an address is set on the interface.
+  - id: c
+    text: '`enp0s2` is the default route of the host.'
+    explanation: A default route starts with the word `default`.
+  - id: d
+    text: The host forwards packets for `192.168.10.0/24` to other networks.
+    explanation: A route says where the host sends packets, not whether it forwards packets for others.
+  correct_option: b
+  explanation: A route without `via` points at a directly connected network; `src` is the address the host uses on it.
+- id: ats158-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain longest prefix match.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-routing-table.md
+  prompt: A routing table holds `default via 10.0.2.2` and `192.168.10.0/24 dev enp0s2`. Which route does the kernel use for `192.168.10.1`?
+  options:
+  - id: a
+    text: The default route, because it is listed first.
+    explanation: The order of the lines does not decide. The most specific match wins.
+  - id: b
+    text: Both, one packet each.
+    explanation: The kernel picks exactly one route per packet.
+  - id: c
+    text: '`192.168.10.0/24`, because its prefix is longer than the `/0` of the default route.'
+    explanation: Correct. Both routes match, and the longer prefix is more specific.
+  - id: d
+    text: 'Neither: the kernel drops the packet because two routes match.'
+    explanation: Several matching routes are normal; the longest prefix wins.
+  correct_option: c
+  explanation: When several routes match, the kernel picks the one with the longest prefix. The default route is `/0` and loses to every other match.
+- id: ats158-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Ask the kernel which route it picks.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-routing-table.md
+  prompt: Which command shows the route, gateway and source address the kernel would use for `192.168.20.10`, without sending a packet?
+  options:
+  - id: a
+    text: '`ip route get 192.168.20.10`'
+    explanation: Correct. It runs the route lookup and prints the result.
+  - id: b
+    text: '`ping -c 1 192.168.20.10`'
+    explanation: '`ping` sends packets and does not print the route.'
+  - id: c
+    text: '`ip addr show 192.168.20.10`'
+    explanation: '`ip addr show` takes an interface name and lists addresses.'
+  - id: d
+    text: '`ss -tln 192.168.20.10`'
+    explanation: '`ss` lists sockets, not routes.'
+  correct_option: a
+  explanation: '`ip route get <address>` asks the kernel which route it would use.'
+- id: ats158-010-01-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Add a static route.
+  source_readings:
+  - sections/section-010/module-10/course-020-static-routes-and-ip-forwarding.md
+  prompt: bridge must reach `192.168.20.0/24` through the router `192.168.10.1`. Which command adds that route?
+  options:
+  - id: a
+    text: '`sudo ip route add 192.168.10.1 via 192.168.20.0/24`'
+    explanation: The network comes first and the gateway after `via`.
+  - id: b
+    text: '`sudo ip addr add 192.168.20.0/24 dev enp0s2`'
+    explanation: That adds an address to the interface, not a route through a gateway.
+  - id: c
+    text: '`sudo sysctl -w net.ipv4.ip_forward=1`'
+    explanation: That makes a host forward packets; it adds no route.
+  - id: d
+    text: '`sudo ip route add 192.168.20.0/24 via 192.168.10.1`'
+    explanation: Correct. The destination network comes first, then `via` and the gateway.
+  correct_option: d
+  explanation: '`ip route add <network> via <gateway>` adds a static route.'
+- id: ats158-010-01-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read route errors.
+  source_readings:
+  - sections/section-010/module-10/course-020-static-routes-and-ip-forwarding.md
+  prompt: '`sudo ip route add 192.168.20.0/24 via 192.168.30.1` fails with `Error: Nexthop has invalid gateway.` Why?'
+  options:
+  - id: a
+    text: The route already exists.
+    explanation: 'An existing route gives `RTNETLINK answers: File exists`.'
+  - id: b
+    text: The command ran without root.
+    explanation: 'That gives `RTNETLINK answers: Operation not permitted`.'
+  - id: c
+    text: The gateway `192.168.30.1` is not on a network the host is directly connected to.
+    explanation: Correct. A gateway must be reachable without another router.
+  - id: d
+    text: IP forwarding is off on the host.
+    explanation: Forwarding is not needed to add a route on a host.
+  correct_option: c
+  explanation: The gateway of a route must sit on a directly connected network.
+- id: ats158-010-01-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain IP forwarding.
+  source_readings:
+  - sections/section-010/module-10/course-020-static-routes-and-ip-forwarding.md
+  prompt: Routes to the far network are in place on both ends, but pings through relay still fail. `sysctl net.ipv4.ip_forward` on relay prints `0`. What is wrong?
+  options:
+  - id: a
+    text: relay drops packets that are not addressed to itself, because forwarding is off.
+    explanation: Correct. A Linux host passes packets between interfaces only with `net.ipv4.ip_forward = 1`.
+  - id: b
+    text: relay needs a default route.
+    explanation: relay is directly connected to both networks; it needs forwarding, not more routes.
+  - id: c
+    text: The pings use the wrong port.
+    explanation: '`ping` uses ICMP and has no ports.'
+  - id: d
+    text: '`0` means forwarding is on for every interface.'
+    explanation: '`0` means off.'
+  correct_option: a
+  explanation: With `net.ipv4.ip_forward = 0`, Linux does not forward packets between its interfaces.
+- id: ats158-010-01-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain why routes are needed in both directions.
+  source_readings:
+  - sections/section-010/module-10/course-020-static-routes-and-ip-forwarding.md
+  prompt: bridge has a route to `192.168.20.0/24` via relay, and relay forwards. A ping from bridge to scout still gets no reply. What is the most likely cause?
+  options:
+  - id: a
+    text: bridge needs a second route to the same network.
+    explanation: One route is enough on bridge; the request already reaches scout.
+  - id: b
+    text: scout has no route back to `192.168.10.0/24`, so it sends the reply to its default gateway.
+    explanation: Correct. The reply needs its own route through relay.
+  - id: c
+    text: relay needs `ip_forward` set to `2`.
+    explanation: The value is `1` for on.
+  - id: d
+    text: Ping does not work through a router.
+    explanation: Ping works through routers; the TTL just drops by one per hop.
+  correct_option: b
+  explanation: 'A path needs a route on both ends: the request and the reply each follow the routing table of their sender.'
+- id: ats158-010-01-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Make routing changes persistent.
+  source_readings:
+  - sections/section-010/module-10/course-020-static-routes-and-ip-forwarding.md
+  prompt: Which change keeps IP forwarding on after a reboot?
+  options:
+  - id: a
+    text: Run `sudo sysctl -w net.ipv4.ip_forward=1` once.
+    explanation: '`sysctl -w` changes only the running kernel; a reboot resets it.'
+  - id: b
+    text: Add `ip_forward` to `/etc/hosts`.
+    explanation: '`/etc/hosts` maps names to addresses.'
+  - id: c
+    text: Restart the network card.
+    explanation: That does not change kernel settings.
+  - id: d
+    text: Write `net.ipv4.ip_forward = 1` into a file in `/etc/sysctl.d/`.
+    explanation: Correct. Files in `/etc/sysctl.d/` are applied at every boot.
+  correct_option: d
+  explanation: Settings in `/etc/sysctl.d/*.conf` survive a reboot; `sysctl -w` does not.

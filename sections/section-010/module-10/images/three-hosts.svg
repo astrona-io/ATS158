@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 230" width="840" height="230" role="img" aria-labelledby="title desc">
+  <title id="title">Three hosts on two networks</title>
+  <desc id="desc">bridge has the address 192.168.10.10 on the network 192.168.10.0/24. relay has 192.168.10.1 on that network and 192.168.20.1 on the network 192.168.20.0/24. scout has 192.168.20.10. relay is the only host on both networks.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .bad { fill: #fdecec; stroke: #c53030; stroke-width: 1.5; }
+    .frame { fill: #ffffff; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .go { fill: none; stroke: #2f855a; stroke-width: 2; }
+    .stop { fill: none; stroke: #c53030; stroke-width: 2; stroke-dasharray: 6 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="frame" x="20" y="30" width="390" height="150" rx="10"/>
+  <text class="label" x="35" y="52">network 192.168.10.0/24</text>
+  <rect class="frame" x="430" y="30" width="390" height="150" rx="10"/>
+  <text class="label" x="445" y="52">network 192.168.20.0/24</text>
+  <rect class="box" x="45" y="80" width="150" height="70" rx="6"/>
+  <text class="code strong" x="120" y="109" text-anchor="middle">bridge</text>
+  <text class="code" x="120" y="131" text-anchor="middle">192.168.10.10</text>
+  <rect class="ask" x="330" y="70" width="180" height="90" rx="6"/>
+  <text class="code strong" x="420" y="98" text-anchor="middle">relay</text>
+  <text class="code" x="420" y="120" text-anchor="middle">192.168.10.1</text>
+  <text class="code" x="420" y="142" text-anchor="middle">192.168.20.1</text>
+  <rect class="box" x="645" y="80" width="150" height="70" rx="6"/>
+  <text class="code strong" x="720" y="109" text-anchor="middle">scout</text>
+  <text class="code" x="720" y="131" text-anchor="middle">192.168.20.10</text>
+  <path class="line" d="M197 115 H328" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path class="line" d="M512 115 H643" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="label" x="20" y="212">relay has one interface on each network. bridge and scout share no network.</text>
+</svg>

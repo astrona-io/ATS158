@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 365" width="840" height="365" role="img" aria-labelledby="title desc">
+  <title id="title">The input chain decides</title>
+  <desc id="desc">A packet for relay enters the input chain. Rule 1 accepts loopback traffic. Rule 2 accepts packets of known connections. Rule 3 accepts new connections to ports 22 and 80. A packet that matches none of the three rules meets the policy drop and is thrown away without an answer.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .bad { fill: #fdecec; stroke: #c53030; stroke-width: 1.5; }
+    .frame { fill: #ffffff; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .go { fill: none; stroke: #2f855a; stroke-width: 2; }
+    .stop { fill: none; stroke: #c53030; stroke-width: 2; stroke-dasharray: 6 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <text class="label" x="20" y="30">chain input of relay, checked from top to bottom</text>
+  <rect class="box" x="20" y="150" width="150" height="60" rx="6"/>
+  <text class="code strong" x="95" y="174" text-anchor="middle">packet</text>
+  <text class="code" x="95" y="196" text-anchor="middle">for relay</text>
+  <rect class="ok" x="240" y="50" width="370" height="48" rx="6"/>
+  <text class="code" x="260" y="79">1. iif "lo" accept</text>
+  <path class="line" d="M425 98 V120" marker-end="url(#arrow)"/>
+  <text class="label" x="435" y="114">no match</text>
+  <path class="go" d="M612 74 H690" marker-end="url(#green)"/>
+  <text x="700" y="79">accept</text>
+  <rect class="ok" x="240" y="120" width="370" height="48" rx="6"/>
+  <text class="code" x="260" y="149">2. ct state established,related accept</text>
+  <path class="line" d="M425 168 V190" marker-end="url(#arrow)"/>
+  <text class="label" x="435" y="184">no match</text>
+  <path class="go" d="M612 144 H690" marker-end="url(#green)"/>
+  <text x="700" y="149">accept</text>
+  <rect class="ok" x="240" y="190" width="370" height="48" rx="6"/>
+  <text class="code" x="260" y="219">3. tcp dport { 22, 80 } accept</text>
+  <path class="line" d="M425 238 V260" marker-end="url(#arrow)"/>
+  <text class="label" x="435" y="254">no match</text>
+  <path class="go" d="M612 214 H690" marker-end="url(#green)"/>
+  <text x="700" y="219">accept</text>
+  <rect class="bad" x="240" y="260" width="370" height="48" rx="6"/>
+  <text class="code" x="260" y="289">policy drop</text>
+  <path class="line" d="M172 180 C205 180 205 74 238 74" marker-end="url(#arrow)"/>
+  <path class="stop" d="M612 284 H690" marker-end="url(#red)"/>
+  <text x="700" y="289">drop, no answer</text>
+  <text class="label" x="20" y="350">The first matching rule decides. A packet that matches no rule gets the policy of the chain.</text>
+</svg>
