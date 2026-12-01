@@ -128,7 +128,7 @@ Rules made with `nft` last until the next reboot. On Ubuntu, the `nftables` serv
 > On Fedora and RHEL, nftables works the same way, but firewalld usually manages the rules. There, masquerading is a zone setting: `sudo firewall-cmd --zone=external --add-masquerade`. Add `--permanent` to keep it across reboots.
 
 > [!TIP]
-> **Why this matters for cloud native:** pods in Kubernetes have addresses that exist only inside the cluster. When a pod connects to a server outside the cluster, the node masquerades the packet with its own address, much like the rule on this page. Cloud networks do the same with a NAT gateway, which lets private virtual machines reach the internet through one public address.
+> **Why this matters for Cloud Native:** pods in Kubernetes have addresses that exist only inside the cluster. When a pod connects to a server outside the cluster, the node masquerades the packet with its own address, much like the rule on this page. Cloud networks do the same with a NAT gateway, which lets private virtual machines reach the internet through one public address.
 
 You can now explain why private addresses need NAT to reach other networks, build an nftables table with a NAT chain, write a masquerade rule, and remove it again. The next page uses NAT in the other direction, so that a host outside can reach a server inside.
 

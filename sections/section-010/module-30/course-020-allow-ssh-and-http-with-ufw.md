@@ -187,7 +187,7 @@ Firewall stopped and disabled on system startup
 > Fedora and RHEL do not ship `ufw`. They use firewalld, which has the same idea with zones and services: `sudo firewall-cmd --permanent --add-service=ssh --add-service=http`, then `sudo firewall-cmd --reload`. `sudo firewall-cmd --list-all` shows the result.
 
 > [!TIP]
-> **Why this matters for cloud native:** the nodes of a Kubernetes cluster often run a host firewall like this one, and a missing rule is a common reason why a node cannot join or a NodePort service does not answer. Container tools also write their own rules: Docker adds forwarding and NAT rules that bypass the input rules of `ufw`, so a published container port can stay open even with `default deny incoming`.
+> **Why this matters for Cloud Native:** the nodes of a Kubernetes cluster often run a host firewall like this one, and a missing rule is a common reason why a node cannot join or a NodePort service does not answer. Container tools also write their own rules: Docker adds forwarding and NAT rules that bypass the input rules of `ufw`, so a published container port can stay open even with `default deny incoming`.
 
 You can now set up `ufw` with a deny default and rules for SSH and HTTP, switch it on safely over SSH, read and number its rules, delete and add rules, and switch it off again.
 

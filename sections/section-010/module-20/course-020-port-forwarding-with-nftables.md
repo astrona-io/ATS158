@@ -168,7 +168,7 @@ The forward also needs IP forwarding on the router. With `net.ipv4.ip_forward = 
 > On Fedora and RHEL, firewalld writes such rules for you: `sudo firewall-cmd --zone=external --add-forward-port=port=8080:proto=tcp:toport=80:toaddr=192.168.20.10`. Add `--permanent` to keep it across reboots.
 
 > [!TIP]
-> **Why this matters for cloud native:** `docker run -p 8080:80 nginx` publishes port `80` of a container on port `8080` of the host. Docker does it with a destination NAT rule much like the one on this page, because the container has a private address on a bridge network inside the host. Kubernetes uses destination NAT too: kube-proxy rewrites connections to a Service address into connections to one of its pods.
+> **Why this matters for Cloud Native:** `docker run -p 8080:80 nginx` publishes port `80` of a container on port `8080` of the host. Docker does it with a destination NAT rule much like the one on this page, because the container has a private address on a bridge network inside the host. Kubernetes uses destination NAT too: kube-proxy rewrites connections to a Service address into connections to one of its pods.
 
 You can now forward a port of a router to an inner host with a destination NAT rule, test it from outside, explain why the inner host must reply through the router, and add source NAT when it does not. You also know how to remove the rules again.
 

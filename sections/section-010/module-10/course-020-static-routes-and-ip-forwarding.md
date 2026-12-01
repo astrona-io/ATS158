@@ -198,7 +198,7 @@ To keep a route or the forwarding setting across reboots, write it to a file. On
 > On Fedora and RHEL, `ip route add` and `sysctl -w` work the same way. NetworkManager keeps routes across reboots: `sudo nmcli connection modify <connection> +ipv4.routes "192.168.20.0/24 192.168.10.1"`, then `sudo nmcli connection up <connection>`. The `/etc/sysctl.d/` files work the same as on Ubuntu.
 
 > [!TIP]
-> **Why this matters for cloud native:** every Kubernetes node is a router for its pods. The kernel must forward packets between the pod interfaces and the node network, so `net.ipv4.ip_forward` must be `1`, and `kubeadm` refuses to set up a node where it is `0`. Many pod networks also add one static route per node, so that each node knows which node holds which pod network.
+> **Why this matters for Cloud Native:** every Kubernetes node is a router for its pods. The kernel must forward packets between the pod interfaces and the node network, so `net.ipv4.ip_forward` must be `1`, and `kubeadm` refuses to set up a node where it is `0`. Many pod networks also add one static route per node, so that each node knows which node holds which pod network.
 
 You can now add, replace and delete a static route, switch on IP forwarding, and check a path with `ping` and `tracepath`. Most of all, you know that a path works only when both ends have a route to each other and every router in the middle forwards.
 

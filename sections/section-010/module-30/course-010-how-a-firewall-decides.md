@@ -192,7 +192,7 @@ Rules made with `nft` last until the next reboot. To keep them, write them into 
 > On Fedora and RHEL, firewalld manages nftables for you. A server that should allow only SSH and HTTP gets them with `sudo firewall-cmd --permanent --add-service=ssh --add-service=http` and `sudo firewall-cmd --reload`. Do not mix your own `nft` rules with firewalld rules on the same machine.
 
 > [!TIP]
-> **Why this matters for cloud native:** a Kubernetes node is a Linux host, and its firewall must keep the ports of the cluster open, such as `6443` for the API server and `10250` for the kubelet. Cloud security groups and Kubernetes NetworkPolicies follow the same idea as this page: a default that blocks, and a short list of allowed ports.
+> **Why this matters for Cloud Native:** a Kubernetes node is a Linux host, and its firewall must keep the ports of the cluster open, such as `6443` for the API server and `10250` for the kubelet. Cloud security groups and Kubernetes NetworkPolicies follow the same idea as this page: a default that blocks, and a short list of allowed ports.
 
 You can now explain how the input chain, its rules and its policy decide about each packet, build a stateful firewall in an order that keeps your SSH session, tell a dropped connection from a refused one, and remove the firewall again.
 

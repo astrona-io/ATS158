@@ -104,7 +104,7 @@ default via 10.0.2.2 dev enp0s1 proto dhcp src 10.0.2.15 metric 100
 > On Fedora and RHEL, `ip route` and `ip route get` work the same way and print the same kind of lines. Older guides use `route -n` or `netstat -rn` from the `net-tools` package, which Ubuntu 24.04 does not install. `ip route` replaces both.
 
 > [!TIP]
-> **Why this matters for cloud native:** every container and every Kubernetes pod has its own routing table, usually with one default route through the interface `eth0`. When a pod cannot reach a service, `ip route` and `ip route get <address>` inside the pod show which way its packets leave.
+> **Why this matters for Cloud Native:** every container and every Kubernetes pod has its own routing table, usually with one default route through the interface `eth0`. When a pod cannot reach a service, `ip route` and `ip route get <address>` inside the pod show which way its packets leave.
 
 You can now read every part of a route, explain the default route and the longest prefix match, and ask the kernel which route it uses for one address. You also saw what happens when the best match is the wrong way. The next page fixes that with a static route.
 
