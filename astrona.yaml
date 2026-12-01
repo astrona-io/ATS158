@@ -63,7 +63,7 @@ modules:
     difficulty: intermediate
     estimated_duration: 15m
     topic: routing
-    task_kind: configure
+    task_kind: build
     learning_goals:
     - Add static routes on two hosts and switch on IPv4 forwarding on the Linux router between
       them, so the hosts reach each other across two networks.
@@ -109,7 +109,7 @@ modules:
     difficulty: intermediate
     estimated_duration: 20m
     topic: nat
-    task_kind: configure
+    task_kind: build
     learning_goals:
     - Forward a port of a Linux router to a web server on an inner network with an nftables dnat
       rule, and add masquerading so the replies return through the router.
@@ -157,7 +157,7 @@ modules:
     difficulty: intermediate
     estimated_duration: 15m
     topic: firewalls
-    task_kind: configure
+    task_kind: build
     learning_goals:
     - Set up a host firewall with ufw or nftables that drops incoming traffic by default, allows
       SSH and HTTP, and stays on after a reboot.
