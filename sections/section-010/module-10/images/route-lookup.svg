@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 300" width="840" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Longest prefix match on bridge</title>
+  <desc id="desc">The routing table of bridge has three lines: default via 10.0.2.2, 10.0.2.0/24 and 192.168.10.0/24. The address 192.168.10.1 matches default and 192.168.10.0/24; the kernel picks 192.168.10.0/24 because its prefix is longer. The address 192.168.20.10 matches only default, so it goes to the default gateway.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .bad { fill: #fdecec; stroke: #c53030; stroke-width: 1.5; }
+    .frame { fill: #ffffff; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .go { fill: none; stroke: #2f855a; stroke-width: 2; }
+    .stop { fill: none; stroke: #c53030; stroke-width: 2; stroke-dasharray: 6 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <text class="label" x="20" y="30">routing table of bridge</text>
+  <rect class="box" x="20" y="45" width="430" height="40" rx="6"/>
+  <text class="code" x="35" y="70">default via 10.0.2.2   (/0)</text>
+  <rect class="box" x="20" y="95" width="430" height="40" rx="6"/>
+  <text class="code" x="35" y="120">10.0.2.0/24 dev enp0s1</text>
+  <rect class="ok" x="20" y="145" width="430" height="40" rx="6"/>
+  <text class="code" x="35" y="170">192.168.10.0/24 dev enp0s2</text>
+  <rect class="ask" x="560" y="60" width="260" height="70" rx="6"/>
+  <text class="code strong" x="690" y="88" text-anchor="middle">to 192.168.10.1</text>
+  <text x="690" y="112" text-anchor="middle">matches /0 and /24: use /24</text>
+  <rect class="ask" x="560" y="190" width="260" height="70" rx="6"/>
+  <text class="code strong" x="690" y="218" text-anchor="middle">to 192.168.20.10</text>
+  <text x="690" y="242" text-anchor="middle">matches only /0: use default</text>
+  <path class="go" d="M558 100 C500 110 490 160 452 165" marker-end="url(#green)"/>
+  <path class="stop" d="M558 225 C480 225 500 70 452 65" marker-end="url(#red)"/>
+  <text class="label" x="20" y="290">The longest matching prefix wins. default matches every address and loses against every other line.</text>
+</svg>

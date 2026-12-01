@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 330" width="840" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">Source NAT on relay</title>
+  <desc id="desc">scout sends a packet from 192.168.20.10 to 192.168.10.10. On the way out through enp0s2, relay rewrites the source address to its own address 192.168.10.1. bridge sends the reply to 192.168.10.1. relay finds the connection in its connection tracking table and rewrites the destination back to 192.168.20.10.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .bad { fill: #fdecec; stroke: #c53030; stroke-width: 1.5; }
+    .frame { fill: #ffffff; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .go { fill: none; stroke: #2f855a; stroke-width: 2; }
+    .stop { fill: none; stroke: #c53030; stroke-width: 2; stroke-dasharray: 6 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="box" x="20" y="120" width="160" height="60" rx="6"/>
+  <text class="code strong" x="100" y="144" text-anchor="middle">scout</text>
+  <text class="code" x="100" y="166" text-anchor="middle">192.168.20.10</text>
+  <rect class="ask" x="340" y="110" width="160" height="80" rx="6"/>
+  <text class="code strong" x="420" y="133" text-anchor="middle">relay</text>
+  <text class="code" x="420" y="155" text-anchor="middle">masquerade</text>
+  <text class="code" x="420" y="177" text-anchor="middle">on enp0s2</text>
+  <rect class="box" x="660" y="120" width="160" height="60" rx="6"/>
+  <text class="code strong" x="740" y="144" text-anchor="middle">bridge</text>
+  <text class="code" x="740" y="166" text-anchor="middle">192.168.10.10</text>
+  <path class="go" d="M182 135 H338" marker-end="url(#green)"/>
+  <path class="go" d="M502 135 H658" marker-end="url(#green)"/>
+  <path class="go" d="M658 168 H502" marker-end="url(#green)"/>
+  <path class="go" d="M338 168 H182" marker-end="url(#green)"/>
+  <text class="label" x="190" y="50">request</text>
+  <text class="code" x="190" y="72">from 192.168.20.10</text>
+  <text class="code" x="190" y="92">to   192.168.10.10</text>
+  <text class="label" x="510" y="50">request after NAT</text>
+  <text class="code" x="510" y="72">from 192.168.10.1</text>
+  <text class="code" x="510" y="92">to   192.168.10.10</text>
+  <text class="label" x="510" y="220">reply</text>
+  <text class="code" x="510" y="242">from 192.168.10.10</text>
+  <text class="code" x="510" y="262">to   192.168.10.1</text>
+  <text class="label" x="190" y="220">reply after NAT</text>
+  <text class="code" x="190" y="242">from 192.168.10.10</text>
+  <text class="code" x="190" y="262">to   192.168.20.10</text>
+  <text class="label" x="20" y="315">relay rewrites the source on the way out and, with connection tracking, the destination of the reply.</text>
+</svg>

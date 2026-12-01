@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 300" width="840" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">A path needs a route in both directions</title>
+  <desc id="desc">The request from bridge to scout uses the static route on bridge, 192.168.20.0/24 via 192.168.10.1, and IP forwarding on relay. The reply from scout to bridge uses the static route on scout, 192.168.10.0/24 via 192.168.20.1, and forwarding on relay again. Without the route on scout, the reply goes to the default gateway and is lost.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .bad { fill: #fdecec; stroke: #c53030; stroke-width: 1.5; }
+    .frame { fill: #ffffff; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .go { fill: none; stroke: #2f855a; stroke-width: 2; }
+    .stop { fill: none; stroke: #c53030; stroke-width: 2; stroke-dasharray: 6 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="box" x="20" y="100" width="170" height="60" rx="6"/>
+  <text class="code strong" x="105" y="135" text-anchor="middle">bridge</text>
+  <rect class="ask" x="335" y="100" width="170" height="60" rx="6"/>
+  <text class="code strong" x="420" y="124" text-anchor="middle">relay</text>
+  <text class="code" x="420" y="146" text-anchor="middle">ip_forward = 1</text>
+  <rect class="box" x="650" y="100" width="170" height="60" rx="6"/>
+  <text class="code strong" x="735" y="135" text-anchor="middle">scout</text>
+  <path class="go" d="M192 112 H333" marker-end="url(#green)"/>
+  <path class="go" d="M507 112 H648" marker-end="url(#green)"/>
+  <text x="105" y="40" text-anchor="middle" class="strong">request</text>
+  <text class="code" x="105" y="62" text-anchor="middle">192.168.20.0/24</text>
+  <text class="code" x="105" y="82" text-anchor="middle">via 192.168.10.1</text>
+  <path class="go" d="M648 148 H507" marker-end="url(#green)"/>
+  <path class="go" d="M333 148 H192" marker-end="url(#green)"/>
+  <text x="735" y="190" text-anchor="middle" class="strong">reply</text>
+  <text class="code" x="735" y="212" text-anchor="middle">192.168.10.0/24</text>
+  <text class="code" x="735" y="232" text-anchor="middle">via 192.168.20.1</text>
+  <text class="label" x="20" y="285">Each end needs a route to the other network, and relay must forward in both directions.</text>
+</svg>

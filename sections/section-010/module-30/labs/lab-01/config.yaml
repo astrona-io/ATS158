@@ -1,0 +1,87 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-158-lab-010-03-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # Two Ubuntu 24.04 VMs on one network: relay, the server to lock down, and
+  # bridge, the learner workstation and grading VM that tests it from outside.
+  type: qemu
+  networks:
+  - name: relay-bridge
+    cidr: 10.10.3.0/24
+  qemu:
+  - name: relay
+    image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 1
+    memoryMB: 1024
+    diskSizeGB: 25
+    display: false
+    networks:
+    - name: relay-bridge
+      ipv4: 10.10.3.10/24
+    bootstrap:
+      init:
+      - name: seed-relay
+        type: file
+        source: vm/install-relay.sh
+  - name: bridge
+    image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 1
+    memoryMB: 1024
+    diskSizeGB: 25
+    display: false
+    networks:
+    - name: relay-bridge
+      ipv4: 10.10.3.20/24
+    sshAccess:
+    - relay
+    bootstrap:
+      init:
+      - name: seed-bridge
+        type: file
+        source: vm/install-bridge.sh
+    validation:
+      scripts:
+      - name: firewall-on
+        description: "relay drops unmatched incoming traffic and keeps its firewall after a reboot"
+        type: file
+        source: vm/validate-firewall-on.sh
+        points: 1
+      - name: ssh-allowed
+        description: "SSH on relay stays reachable through the firewall"
+        type: file
+        source: vm/validate-ssh-allowed.sh
+        points: 1
+      - name: http-allowed
+        description: "The website of relay stays reachable through the firewall"
+        type: file
+        source: vm/validate-http-allowed.sh
+        points: 1
+      - name: debug-blocked
+        description: "The debug console of relay is closed to other hosts but still runs"
+        type: file
+        source: vm/validate-debug-blocked.sh
+        points: 1
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh

@@ -1,0 +1,11 @@
+{
+  "lab": "ats-158-lab-010-03-01",
+  "runtime": "qemu",
+  "workspace": "/home/student/firewall-158-010-03-01",
+  "vms": [
+    "relay",
+    "bridge"
+  ],
+  "grader": "bridge",
+  "behavior": []
+}

@@ -1,0 +1,111 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-158-lab-010-02-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # Three Ubuntu 24.04 VMs: bridge on the outer network, relay as the router,
+  # scout with a web server on the inner network, plus a direct segment between
+  # scout and bridge that only carries SSH. bridge is the learner workstation
+  # and the grading VM.
+  type: qemu
+  networks:
+  - name: bridge-relay
+    cidr: 10.10.2.0/24
+  - name: relay-scout
+    cidr: 10.20.2.0/24
+  - name: scout-bridge
+    cidr: 10.30.2.0/24
+  qemu:
+  - name: relay
+    image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 1
+    memoryMB: 1024
+    diskSizeGB: 25
+    display: false
+    networks:
+    - name: bridge-relay
+      ipv4: 10.10.2.1/24
+    - name: relay-scout
+      ipv4: 10.20.2.1/24
+    bootstrap:
+      init:
+      - name: seed-relay
+        type: file
+        source: vm/install-relay.sh
+  - name: scout
+    image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 1
+    memoryMB: 1024
+    diskSizeGB: 25
+    display: false
+    networks:
+    - name: relay-scout
+      ipv4: 10.20.2.10/24
+    - name: scout-bridge
+      ipv4: 10.30.2.10/24
+    bootstrap:
+      init:
+      - name: seed-scout
+        type: file
+        source: vm/install-scout.sh
+  - name: bridge
+    image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 1
+    memoryMB: 1024
+    diskSizeGB: 25
+    display: false
+    networks:
+    - name: bridge-relay
+      ipv4: 10.10.2.10/24
+    - name: scout-bridge
+      ipv4: 10.30.2.20/24
+    sshAccess:
+    - relay
+    - scout
+    bootstrap:
+      init:
+      - name: seed-bridge
+        type: file
+        source: vm/install-bridge.sh
+    validation:
+      scripts:
+      - name: ip-forwarding
+        description: "relay forwards IPv4 packets"
+        type: file
+        source: vm/validate-ip-forwarding.sh
+        points: 1
+      - name: port-forward
+        description: "Port 8080 of 10.10.2.1 reaches the web server of scout"
+        type: file
+        source: vm/validate-port-forward.sh
+        points: 1
+      - name: source-nat
+        description: "scout sees relay as the client of forwarded requests"
+        type: file
+        source: vm/validate-source-nat.sh
+        points: 1
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh

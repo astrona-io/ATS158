@@ -1,0 +1,192 @@
+# Course manifest for ATS158 - Networking Fundamentals: Routing, NAT And Firewalls (ATP029).
+#
+# One entry per section under `modules:`. A section lists, in order: its
+# introduction, then for each module its landing page (course-000.md), its
+# parts, and right after the part a lab tests, the lab's question.md, the
+# `type: lab` entry and the lab's solution.md. The module's summary and its
+# knowledge check come last. The final domain quiz closes the course.
+# Playgrounds are not listed: the playground marker on the landing page shows
+# them. The track has no certification exam, so there is no certification
+# block. Lab `resources` link only to RFCs (rfc-editor.org) and manual pages
+# (manpages.ubuntu.com).
+#
+# Every `path:` is relative to this file.
+training:
+  id: ATS158
+  title: 'Networking Fundamentals: Routing, NAT And Firewalls'
+  maturity: alpha
+  description: 'Intermediate reading, multi-VM labs and knowledge checks for Routing, NAT And
+    Firewalls, the fifth domain of Networking Fundamentals: static routes and IP forwarding through
+    a Linux router, source NAT and port forwarding with nftables, and host firewalls with nftables
+    and ufw.'
+modules:
+- id: module-intro
+  title: Introduction
+  description: Who the course is for, how to set up your machine and how the course is made.
+  content:
+  - type: reading
+    title: Introduction
+    path: sections/intro/00-introduction.md
+  - type: reading
+    title: Welcome To The Course
+    path: sections/intro/10-welcome.md
+  - type: reading
+    title: Get Your Machine Ready
+    path: sections/intro/20-get-your-machine-ready.md
+  - type: reading
+    title: How This Course Is Made
+    path: sections/intro/30-how-this-course-is-made.md
+- id: module-010
+  title: Routing, NAT And Firewalls
+  description: Static routes and IP forwarding, source NAT and port forwarding with nftables,
+    and a host firewall that allows SSH and HTTP.
+  status: alpha
+  content:
+  - type: reading
+    title: Routing, NAT And Firewalls
+    path: sections/section-010/00-introduction.md
+  - type: reading
+    title: Routing
+    path: sections/section-010/module-10/course-000.md
+  - type: reading
+    title: The Routing Table
+    path: sections/section-010/module-10/course-010-the-routing-table.md
+  - type: reading
+    title: Static Routes And IP Forwarding
+    path: sections/section-010/module-10/course-020-static-routes-and-ip-forwarding.md
+  - type: reading
+    title: Route Between Two Networks Through A Linux Router — Task
+    path: sections/section-010/module-10/labs/lab-01/question.md
+  - type: lab
+    title: Route Between Two Networks Through A Linux Router
+    path: sections/section-010/module-10/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: routing
+    task_kind: configure
+    learning_goals:
+    - Add static routes on two hosts and switch on IPv4 forwarding on the Linux router between
+      them, so the hosts reach each other across two networks.
+    tags:
+    - networking
+    - routing
+    - ip-route
+    - ip-forward
+    - multi-vm
+    resources:
+    - name: ip-route(8)
+      url: https://manpages.ubuntu.com/manpages/noble/en/man8/ip-route.8.html
+    - name: sysctl(8)
+      url: https://manpages.ubuntu.com/manpages/noble/en/man8/sysctl.8.html
+    - name: 'RFC 1812: Requirements for IP Version 4 Routers'
+      url: https://www.rfc-editor.org/rfc/rfc1812
+  - type: reading
+    title: Route Between Two Networks Through A Linux Router — Solution
+    path: sections/section-010/module-10/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-10/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Routing'
+    path: sections/section-010/module-10/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: NAT And Port Forwarding
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: Source NAT And Masquerading
+    path: sections/section-010/module-20/course-010-source-nat-and-masquerading.md
+  - type: reading
+    title: Port Forwarding With nftables
+    path: sections/section-010/module-20/course-020-port-forwarding-with-nftables.md
+  - type: reading
+    title: Publish An Inner Web Server Through A Linux Router — Task
+    path: sections/section-010/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Publish An Inner Web Server Through A Linux Router
+    path: sections/section-010/module-20/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 20m
+    topic: nat
+    task_kind: configure
+    learning_goals:
+    - Forward a port of a Linux router to a web server on an inner network with an nftables dnat
+      rule, and add masquerading so the replies return through the router.
+    tags:
+    - networking
+    - nat
+    - nftables
+    - port-forwarding
+    - multi-vm
+    resources:
+    - name: nft(8)
+      url: https://manpages.ubuntu.com/manpages/noble/en/man8/nft.8.html
+    - name: sysctl(8)
+      url: https://manpages.ubuntu.com/manpages/noble/en/man8/sysctl.8.html
+    - name: 'RFC 3022: Traditional IP Network Address Translator'
+      url: https://www.rfc-editor.org/rfc/rfc3022
+    - name: 'RFC 1918: Address Allocation for Private Internets'
+      url: https://www.rfc-editor.org/rfc/rfc1918
+  - type: reading
+    title: Publish An Inner Web Server Through A Linux Router — Solution
+    path: sections/section-010/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: NAT And Port Forwarding'
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: Firewalls
+    path: sections/section-010/module-30/course-000.md
+  - type: reading
+    title: How A Firewall Decides
+    path: sections/section-010/module-30/course-010-how-a-firewall-decides.md
+  - type: reading
+    title: Allow SSH And HTTP With ufw
+    path: sections/section-010/module-30/course-020-allow-ssh-and-http-with-ufw.md
+  - type: reading
+    title: Lock Down A Server To SSH And HTTP — Task
+    path: sections/section-010/module-30/labs/lab-01/question.md
+  - type: lab
+    title: Lock Down A Server To SSH And HTTP
+    path: sections/section-010/module-30/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: firewalls
+    task_kind: configure
+    learning_goals:
+    - Set up a host firewall with ufw or nftables that drops incoming traffic by default, allows
+      SSH and HTTP, and stays on after a reboot.
+    tags:
+    - networking
+    - firewall
+    - ufw
+    - nftables
+    - multi-vm
+    resources:
+    - name: ufw(8)
+      url: https://manpages.ubuntu.com/manpages/noble/en/man8/ufw.8.html
+    - name: nft(8)
+      url: https://manpages.ubuntu.com/manpages/noble/en/man8/nft.8.html
+    - name: 'RFC 9293: Transmission Control Protocol (TCP)'
+      url: https://www.rfc-editor.org/rfc/rfc9293
+  - type: reading
+    title: Lock Down A Server To SSH And HTTP — Solution
+    path: sections/section-010/module-30/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-30/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Firewalls'
+    path: sections/section-010/module-30/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: quiz
+    title: Final Domain Quiz
+    path: sections/final-domain-quiz.yaml
+    question_count: 15
+    pass_score: 70

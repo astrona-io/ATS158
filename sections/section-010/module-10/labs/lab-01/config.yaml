@@ -1,0 +1,115 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-158-lab-010-01-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # Three Ubuntu 24.04 VMs: scout and bridge on two networks with relay
+  # between them, plus a direct segment between scout and bridge that only
+  # carries SSH. bridge is the learner workstation and the grading VM.
+  type: qemu
+  networks:
+  - name: scout-relay
+    cidr: 10.10.1.0/24
+  - name: relay-bridge
+    cidr: 10.20.1.0/24
+  - name: scout-bridge
+    cidr: 10.30.1.0/24
+  qemu:
+  - name: scout
+    image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 1
+    memoryMB: 1024
+    diskSizeGB: 25
+    display: false
+    networks:
+    - name: scout-relay
+      ipv4: 10.10.1.10/24
+    - name: scout-bridge
+      ipv4: 10.30.1.10/24
+    bootstrap:
+      init:
+      - name: seed-scout
+        type: file
+        source: vm/install-scout.sh
+  - name: relay
+    image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 1
+    memoryMB: 1024
+    diskSizeGB: 25
+    display: false
+    networks:
+    - name: scout-relay
+      ipv4: 10.10.1.1/24
+    - name: relay-bridge
+      ipv4: 10.20.1.1/24
+    bootstrap:
+      init:
+      - name: seed-relay
+        type: file
+        source: vm/install-relay.sh
+  - name: bridge
+    image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 1
+    memoryMB: 1024
+    diskSizeGB: 25
+    display: false
+    networks:
+    - name: relay-bridge
+      ipv4: 10.20.1.10/24
+    - name: scout-bridge
+      ipv4: 10.30.1.20/24
+    sshAccess:
+    - scout
+    - relay
+    bootstrap:
+      init:
+      - name: seed-bridge
+        type: file
+        source: vm/install-bridge.sh
+    validation:
+      scripts:
+      - name: route-on-scout
+        description: "scout routes 10.20.1.0/24 through relay"
+        type: file
+        source: vm/validate-route-on-scout.sh
+        points: 1
+      - name: route-on-bridge
+        description: "bridge routes 10.10.1.0/24 through relay"
+        type: file
+        source: vm/validate-route-on-bridge.sh
+        points: 1
+      - name: forwarding-on-relay
+        description: "relay forwards IPv4 packets"
+        type: file
+        source: vm/validate-forwarding-on-relay.sh
+        points: 1
+      - name: end-to-end
+        description: "bridge reaches scout through relay"
+        type: file
+        source: vm/validate-end-to-end.sh
+        points: 1
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh

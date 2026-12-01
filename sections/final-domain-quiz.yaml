@@ -1,0 +1,343 @@
+# Final domain quiz. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats158-final
+course_id: ATS158
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats158-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain longest prefix match.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-routing-table.md
+  prompt: A host has `default via 10.0.2.2` and `192.168.20.0/24 via 192.168.10.1`. Where does a packet for `192.168.20.10` go?
+  options:
+  - id: a
+    text: To `10.0.2.2`, because the default route matches every address.
+    explanation: The default route loses to any longer matching prefix.
+  - id: b
+    text: To `192.168.10.1`, because `/24` is a longer prefix than `/0`.
+    explanation: Correct.
+  - id: c
+    text: Nowhere, because two routes match.
+    explanation: Several matches are normal; the longest prefix wins.
+  - id: d
+    text: Directly to scout without a gateway.
+    explanation: The route names a gateway with `via`.
+  correct_option: b
+  explanation: The longest matching prefix wins.
+- id: ats158-final-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read a route lookup.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-routing-table.md
+  prompt: '`ip route get 192.168.20.10` prints `192.168.20.10 via 10.0.2.2 dev enp0s1 src 10.0.2.15 uid 0`. What does it show?'
+  options:
+  - id: a
+    text: The host has a specific route to `192.168.20.10`.
+    explanation: The lookup picked the default gateway, so no specific route matched.
+  - id: b
+    text: The packet would leave through `lo`.
+    explanation: It names `enp0s1`.
+  - id: c
+    text: The kernel would send the packet to the default gateway `10.0.2.2` through `enp0s1`.
+    explanation: Correct.
+  - id: d
+    text: A ping to `192.168.20.10` succeeded.
+    explanation: '`ip route get` sends nothing.'
+  correct_option: c
+  explanation: '`ip route get` shows the gateway, interface and source the kernel would use.'
+- id: ats158-final-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Configure a Linux router.
+  source_readings:
+  - sections/section-010/module-10/course-020-static-routes-and-ip-forwarding.md
+  prompt: Which setting must be on for a Linux host to pass packets between its interfaces?
+  options:
+  - id: a
+    text: '`net.ipv4.ip_forward = 1`'
+    explanation: Correct.
+  - id: b
+    text: '`net.ipv4.ping_group_range`'
+    explanation: That controls who may send pings without raw sockets.
+  - id: c
+    text: A default route on the router.
+    explanation: Routes do not make a host forward.
+  - id: d
+    text: '`ufw enable`'
+    explanation: ufw filters traffic; it does not switch on forwarding.
+  correct_option: a
+  explanation: Linux forwards only with `net.ipv4.ip_forward = 1`.
+- id: ats158-final-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Add a static route.
+  source_readings:
+  - sections/section-010/module-10/course-020-static-routes-and-ip-forwarding.md
+  prompt: scout must reach `192.168.10.0/24` through `192.168.20.1`. Which command adds the route?
+  options:
+  - id: a
+    text: '`sudo ip route add 192.168.20.1 via 192.168.10.0/24`'
+    explanation: Network first, gateway after `via`.
+  - id: b
+    text: '`sudo ip route add default dev lo`'
+    explanation: That breaks routing and names no gateway.
+  - id: c
+    text: '`sudo ip route replace 192.168.20.0/24 via 192.168.10.1`'
+    explanation: Wrong network and gateway for scout.
+  - id: d
+    text: '`sudo ip route add 192.168.10.0/24 via 192.168.20.1`'
+    explanation: Correct.
+  correct_option: d
+  explanation: '`ip route add <network> via <gateway>`.'
+- id: ats158-final-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read route errors.
+  source_readings:
+  - sections/section-010/module-10/course-020-static-routes-and-ip-forwarding.md
+  prompt: '`sudo ip route add 192.168.20.0/24 via 192.168.10.1` prints `RTNETLINK answers: File exists`. What does it mean?'
+  options:
+  - id: a
+    text: The gateway is not reachable.
+    explanation: That error is `Nexthop has invalid gateway`.
+  - id: b
+    text: A route to `192.168.20.0/24` is already in the table.
+    explanation: Correct. Use `ip route replace` to change it.
+  - id: c
+    text: You need root.
+    explanation: That error is `Operation not permitted`.
+  - id: d
+    text: IP forwarding is off.
+    explanation: Adding a route does not check forwarding.
+  correct_option: b
+  explanation: '`File exists` means the route is already there.'
+- id: ats158-final-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Trace a routed path.
+  source_readings:
+  - sections/section-010/module-10/course-020-static-routes-and-ip-forwarding.md
+  prompt: A ping across one router shows `ttl=63` instead of `ttl=64`. Why?
+  options:
+  - id: a
+    text: The packet was lost once.
+    explanation: Loss would show as missing replies.
+  - id: b
+    text: NAT changed the TTL.
+    explanation: NAT rewrites addresses, not the TTL.
+  - id: c
+    text: Each router lowers the TTL by one when it forwards a packet.
+    explanation: Correct. One router means one less.
+  - id: d
+    text: The receiver uses an older kernel.
+    explanation: The TTL drop comes from the hop.
+  correct_option: c
+  explanation: Every router on the path lowers the TTL by one.
+- id: ats158-final-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the private address ranges.
+  source_readings:
+  - sections/section-010/module-20/course-010-source-nat-and-masquerading.md
+  prompt: Why can a host with the address `192.168.20.10` not get replies from the internet without NAT?
+  options:
+  - id: a
+    text: Because `192.168.0.0/16` is private, and internet routers do not route it.
+    explanation: Correct.
+  - id: b
+    text: Because the address is too long.
+    explanation: It is a normal IPv4 address.
+  - id: c
+    text: Because it has no MAC address.
+    explanation: Every interface has one; it does not matter here.
+  - id: d
+    text: Because private addresses cannot send packets at all.
+    explanation: They can send; replies cannot find the way back.
+  correct_option: a
+  explanation: RFC 1918 addresses are not routed on the internet.
+- id: ats158-final-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Write a masquerade rule.
+  source_readings:
+  - sections/section-010/module-20/course-010-source-nat-and-masquerading.md
+  prompt: Which nftables rule in a `postrouting` NAT chain masquerades traffic that leaves through `enp0s2`?
+  options:
+  - id: a
+    text: '`iifname "enp0s2" masquerade`'
+    explanation: '`iifname` matches the arriving interface.'
+  - id: b
+    text: '`oifname "enp0s2" dnat to 192.168.10.1`'
+    explanation: That is destination NAT and is not allowed in `postrouting`.
+  - id: c
+    text: '`tcp dport 22 accept`'
+    explanation: That is a filter rule.
+  - id: d
+    text: '`oifname "enp0s2" masquerade`'
+    explanation: Correct.
+  correct_option: d
+  explanation: Masquerade matches the outgoing interface with `oifname`.
+- id: ats158-final-q09
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain connection tracking in NAT.
+  source_readings:
+  - sections/section-010/module-20/course-010-source-nat-and-masquerading.md
+  prompt: With source NAT on relay, how does a reply from bridge reach scout?
+  options:
+  - id: a
+    text: bridge has a route to scout.
+    explanation: bridge has no such route; it replies to the router.
+  - id: b
+    text: relay remembers the connection and puts scout's address back on the reply.
+    explanation: Correct. That memory is connection tracking.
+  - id: c
+    text: scout listens on the address of relay.
+    explanation: scout has only its own address.
+  - id: d
+    text: The reply is broadcast to every host.
+    explanation: Replies are sent to one address.
+  correct_option: b
+  explanation: Connection tracking undoes the translation on replies.
+- id: ats158-final-q10
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Write a port forward.
+  source_readings:
+  - sections/section-010/module-20/course-020-port-forwarding-with-nftables.md
+  prompt: Which chain must a `dnat` rule live in?
+  options:
+  - id: a
+    text: A NAT chain at the `postrouting` hook.
+    explanation: nftables refuses `dnat` there with `Operation not supported`.
+  - id: b
+    text: A filter chain at the `input` hook.
+    explanation: Filter chains accept or drop; they do not rewrite.
+  - id: c
+    text: A NAT chain at the `prerouting` hook.
+    explanation: Correct. The destination must change before routing.
+  - id: d
+    text: Any chain, the hook does not matter.
+    explanation: The hook decides when the rule runs.
+  correct_option: c
+  explanation: Destination NAT belongs to `prerouting`.
+- id: ats158-final-q11
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Connect port forwarding to containers.
+  source_readings:
+  - sections/section-010/module-20/course-020-port-forwarding-with-nftables.md
+  prompt: What does `docker run -p 8080:80 nginx` set up on the host?
+  options:
+  - id: a
+    text: A forward of host port `8080` to port `80` of the container, much like a `dnat` rule.
+    explanation: Correct.
+  - id: b
+    text: A firewall rule that blocks port `80`.
+    explanation: It opens a path; it does not block.
+  - id: c
+    text: A static route to the internet.
+    explanation: It adds NAT, not routes to the internet.
+  - id: d
+    text: A new IP address on the host.
+    explanation: The host keeps its addresses.
+  correct_option: a
+  explanation: Publishing a container port is destination NAT on the host.
+- id: ats158-final-q12
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the parts of an input chain.
+  source_readings:
+  - sections/section-010/module-30/course-010-how-a-firewall-decides.md
+  prompt: Which rule lets programs on the host keep talking to each other over `127.0.0.1` under a drop policy?
+  options:
+  - id: a
+    text: '`tcp dport { 22, 80 } accept`'
+    explanation: That opens two ports for everyone.
+  - id: b
+    text: '`ct state invalid drop`'
+    explanation: That drops packets.
+  - id: c
+    text: '`oifname "enp0s2" masquerade`'
+    explanation: That is a NAT rule.
+  - id: d
+    text: '`iif "lo" accept`'
+    explanation: Correct.
+  correct_option: d
+  explanation: Accept the loopback interface so local traffic keeps working.
+- id: ats158-final-q13
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Tell drop from reject.
+  source_readings:
+  - sections/section-010/module-30/course-010-how-a-firewall-decides.md
+  prompt: A port is closed with `tcp dport 8080 reject with tcp reset`. What does a client see?
+  options:
+  - id: a
+    text: A timeout after the client gives up.
+    explanation: That happens with `drop`.
+  - id: b
+    text: An error at once, such as `Couldn't connect to server`.
+    explanation: Correct.
+  - id: c
+    text: The page of the server.
+    explanation: The connection is refused.
+  - id: d
+    text: A redirect to port 80.
+    explanation: reject sends no redirect.
+  correct_option: b
+  explanation: '`reject` answers with an error at once; `drop` gives no answer.'
+- id: ats158-final-q14
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Use ufw.
+  source_readings:
+  - sections/section-010/module-30/course-020-allow-ssh-and-http-with-ufw.md
+  prompt: 'ufw has rules but `sudo ufw status` prints only `Status: inactive`. What is going on?'
+  options:
+  - id: a
+    text: The rules were lost.
+    explanation: They are kept and apply once ufw is enabled.
+  - id: b
+    text: ufw is not installed.
+    explanation: Then the command would not run.
+  - id: c
+    text: The firewall is off; the rules take effect after `sudo ufw enable`.
+    explanation: Correct.
+  - id: d
+    text: The default policy is allow.
+    explanation: The status line does not show policies while inactive.
+  correct_option: c
+  explanation: Inactive ufw shows no rules; they apply after enabling.
+- id: ats158-final-q15
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Use firewalld on Fedora and RHEL.
+  source_readings:
+  - sections/section-010/module-30/course-020-allow-ssh-and-http-with-ufw.md
+  prompt: On Fedora, which commands allow SSH and HTTP permanently?
+  options:
+  - id: a
+    text: '`sudo firewall-cmd --permanent --add-service=ssh --add-service=http`, then `sudo firewall-cmd --reload`'
+    explanation: Correct.
+  - id: b
+    text: '`sudo ufw allow 22/tcp` and `sudo ufw allow 80/tcp`'
+    explanation: Fedora does not ship ufw.
+  - id: c
+    text: '`sudo sysctl -w net.ipv4.ip_forward=1`'
+    explanation: That switches on forwarding.
+  - id: d
+    text: '`sudo nft delete table inet firewalld`'
+    explanation: That removes firewalld rules; it does not allow services.
+  correct_option: a
+  explanation: firewalld uses services and zones; `--permanent` plus `--reload` applies them.

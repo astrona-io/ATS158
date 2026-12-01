@@ -1,0 +1,12 @@
+{
+  "lab": "ats-158-lab-010-02-01",
+  "runtime": "qemu",
+  "workspace": "/home/student/nat-158-010-02-01",
+  "vms": [
+    "relay",
+    "scout",
+    "bridge"
+  ],
+  "grader": "bridge",
+  "behavior": []
+}
