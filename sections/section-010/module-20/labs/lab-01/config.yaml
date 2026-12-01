@@ -30,9 +30,9 @@ runtime:
     display: false
     networks:
     - name: bridge-relay
-      ipv4: 10.10.2.1/24
+      ipv4: 10.10.2.1
     - name: relay-scout
-      ipv4: 10.20.2.1/24
+      ipv4: 10.20.2.1
     bootstrap:
       init:
       - name: seed-relay
@@ -48,9 +48,9 @@ runtime:
     display: false
     networks:
     - name: relay-scout
-      ipv4: 10.20.2.10/24
+      ipv4: 10.20.2.10
     - name: scout-bridge
-      ipv4: 10.30.2.10/24
+      ipv4: 10.30.2.10
     bootstrap:
       init:
       - name: seed-scout
@@ -66,9 +66,9 @@ runtime:
     display: false
     networks:
     - name: bridge-relay
-      ipv4: 10.10.2.10/24
+      ipv4: 10.10.2.10
     - name: scout-bridge
-      ipv4: 10.30.2.20/24
+      ipv4: 10.30.2.20
     sshAccess:
     - relay
     - scout

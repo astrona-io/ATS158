@@ -24,7 +24,7 @@ runtime:
     display: false
     networks:
     - name: relay-bridge
-      ipv4: 10.10.3.10/24
+      ipv4: 10.10.3.10
     bootstrap:
       init:
       - name: seed-relay
@@ -40,7 +40,7 @@ runtime:
     display: false
     networks:
     - name: relay-bridge
-      ipv4: 10.10.3.20/24
+      ipv4: 10.10.3.20
     sshAccess:
     - relay
     bootstrap:
